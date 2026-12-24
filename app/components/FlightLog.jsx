@@ -31,6 +31,9 @@ export default function FlightLog({ children }) {
   const [isolateBy, setIsolateBy] = useState('carrier');
   const [isolated, setIsolated] = useState(null);
   const [layers, setLayers] = useState({ visited: true, spikes: true, night: false, moving: true });
+  /** 'dots' or 'earth'. */
+  const [globeStyle, setGlobeStyle] = useState('dots');
+  const [earthFailed, setEarthFailed] = useState(false);
   const [lock, setLock] = useState(null);
   const [tripStart, setTripStart] = useState(null);
   /** Where the globe was left, and the airport another view asked it to fly to. */
@@ -78,6 +81,11 @@ export default function FlightLog({ children }) {
     return buildPassport({ ...data.reference, flights, homeBases: data.full.homeBases });
   }, [data, flights, year]);
 
+  const onEarthFail = useCallback(() => {
+    setEarthFailed(true);
+    setGlobeStyle('dots');
+  }, []);
+
   const focusAirport = useCallback(
     code => {
       setIsolated(null);
@@ -103,6 +111,10 @@ export default function FlightLog({ children }) {
     setIsolated,
     layers,
     setLayers,
+    globeStyle,
+    setGlobeStyle,
+    earthFailed,
+    onEarthFail,
     lock,
     setLock,
     tripStart,

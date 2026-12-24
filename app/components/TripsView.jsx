@@ -6,6 +6,7 @@ import { createGlobe } from '../../lib/draw/globe';
 import { createLegs } from '../../lib/draw/legs';
 import { formatDate, formatDay, formatInt, plural } from '../../lib/format';
 import { useFlightLog } from './FlightLog';
+import GlobeStyle from './GlobeStyle';
 import useDrawing from './useDrawing';
 
 /** Share of the pane's short side the farthest stop may sit from the centre. */
@@ -20,7 +21,7 @@ function frameTrip(stops) {
 }
 
 export default function TripsView() {
-  const { airportByCode, flights, focusAirport, full, passport, setTripStart, tripStart, world } = useFlightLog();
+  const { airportByCode, flights, focusAirport, full, globeStyle, onEarthFail, passport, setTripStart, tripStart, world } = useFlightLog();
   const trips = passport.trips;
   // Trip ids are renumbered per year window; start dates are not.
   const found = trips.findIndex(t => t.start === tripStart);
@@ -38,12 +39,14 @@ export default function TripsView() {
     };
   }, [airportByCode, flights, trip]);
 
-  const [globeCanvas, globeRef] = useDrawing(createGlobe, detail.globe, () => ({
+  const globeOptions = useMemo(() => ({ ...detail.globe, earth: globeStyle === 'earth' }), [detail, globeStyle]);
+  const [globeCanvas, globeRef] = useDrawing(createGlobe, globeOptions, () => ({
     world,
     airports: airportByCode,
     homeBases: full.homeBases,
     visitedCountries: full.stamps.map(s => s.country),
     trip: true,
+    onEarthFail,
     ...detail.frame
   }));
   const [legsCanvas] = useDrawing(createLegs, detail);
@@ -77,6 +80,7 @@ export default function TripsView() {
       <main className="mid">
         <section className="stage globe" aria-label="Trip on the globe">
           <canvas ref={globeCanvas} role="img" aria-label={`Globe showing the ${plural(trip.legs, 'leg')} of the trip to ${trip.focus.city}`} />
+          <GlobeStyle />
         </section>
         <section className="stage legs" aria-label="Legs to scale">
           <canvas ref={legsCanvas} role="img" aria-label="Each leg drawn as a hump, sized by distance" />

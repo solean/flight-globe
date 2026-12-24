@@ -224,7 +224,7 @@ button.row[aria-checked='true'],
   pointer-events: none;
 }
 
-.zoom {
+.switch {
   position: absolute;
   top: 0;
   left: 0;
@@ -234,10 +234,12 @@ button.row[aria-checked='true'],
   background: #000;
 }
 
-.zoom button { height: 40px; padding: 0 14px; color: var(--dim); }
-.zoom button:first-child { padding-left: 20px; }
-.zoom button:hover { color: #fff; }
-.zoom button[aria-pressed='true'] { background: var(--ink); color: #000; }
+.switch-right { right: 0; left: auto; border-width: 0 0 1px 1px; }
+
+.switch button { height: 40px; padding: 0 14px; color: var(--dim); }
+.switch:not(.switch-right) button:first-child { padding-left: 20px; }
+.switch button:hover:enabled { color: #fff; }
+.switch button[aria-pressed='true'] { background: var(--ink); color: #000; }
 
 .figure {
   font-size: 32px;
@@ -431,7 +433,7 @@ tbody tr:hover > * { background: var(--hover); }
   .row { min-height: 40px; }
   dl .row { min-height: 26px; }
   .airports .scroll { overflow: visible; }
-  .zoom button { height: 44px; }
+  .switch button { height: 44px; }
 
   .trips .globe { height: 300px; }
   .trip-title { order: 2; display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: center; padding: 0; text-align: center; }

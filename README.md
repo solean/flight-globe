@@ -1,8 +1,9 @@
 # Flights Globe (Next.js)
 
-Web app that plots my flight history on a stippled globe, with trips, country
-stamps and a logbook derived from the same log. Everything is drawn on 2D
-canvases; there is no WebGL and nothing is fetched from a CDN.
+Web app that plots my flight history on a globe, stippled or in satellite
+imagery, with trips, country stamps and a logbook derived from the same log.
+Everything is drawn on 2D canvases, bar the satellite Earth, which is one WebGL
+shader. Nothing is fetched from a CDN.
 
 ## Data
 
@@ -36,11 +37,18 @@ The year window, the locked airport and the globe's settings live in
   locked airport, and the month terrain below flattens into one ridge line.
   Layers: visited countries, airport spikes (height tracks visits), day / night
   and moving paths. **Isolate** keeps one airline or arrival continent.
+  **Dots / Earth** swaps the stipple for a realistic Earth, here and in Trips;
+  with day / night on, its dark side shows city lights.
 - **Trips** (`/trips`) — one trip at a time, with its legs drawn to scale.
 - **Stamps** (`/stamps`) — a silhouette per country with its airports marked.
 - **Logbook** (`/logbook`) — records, airports, carriers and years.
 
 Airports in the last three link back to the globe.
+
+`lib/draw/earth.js` paints that Earth from two NASA images in `public/`, loaded
+the first time it is shown: Blue Marble Next Generation (July 2004, with
+topography and bathymetry) and Black Marble 2016. Without WebGL 2 the globe
+stays stippled.
 
 `lib/draw/` holds the canvas renderers, which know nothing of React;
 `app/components/useDrawing.js` binds one to a component. In the terrain every

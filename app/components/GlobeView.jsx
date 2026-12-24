@@ -6,6 +6,7 @@ import { createTerrain } from '../../lib/draw/terrain';
 import { airportName, formatDate, formatInt, formatPosition, plural } from '../../lib/format';
 import { buildPassport } from '../../lib/passport';
 import { UNKNOWN_CARRIER, useFlightLog } from './FlightLog';
+import GlobeStyle from './GlobeStyle';
 import useDrawing from './useDrawing';
 
 const LAYERS = [
@@ -40,7 +41,7 @@ function useNarrow() {
 
 export default function GlobeView() {
   const log = useFlightLog();
-  const { airportByCode, cameraRef, flights, flyToRef, full, isolateBy, layers, legs, passport, reference, setLock, world, year } = log;
+  const { airportByCode, cameraRef, flights, flyToRef, full, globeStyle, isolateBy, layers, legs, passport, reference, setLock, world, year } = log;
   const [close, setClose] = useState(() => (cameraRef.current?.zoom ?? 0) > 0.5);
   const narrow = useNarrow();
 
@@ -82,9 +83,10 @@ export default function GlobeView() {
       stats: stats.airports,
       visitedCountries: stats.stamps.map(s => s.country),
       lock: lockCode,
+      earth: globeStyle === 'earth',
       ...layers
     }),
-    [layers, lockCode, shown, stats]
+    [globeStyle, layers, lockCode, shown, stats]
   );
   const [globeCanvas, globeRef] = useDrawing(createGlobe, globeOptions, () => ({
     world,
@@ -92,6 +94,7 @@ export default function GlobeView() {
     homeBases: full.homeBases,
     zoomable: true,
     onPick: setLock,
+    onEarthFail: log.onEarthFail,
     onZoom: zoom => setClose(zoom > 0.5),
     ...(cameraRef.current ?? START)
   }));
@@ -226,10 +229,11 @@ export default function GlobeView() {
             role="img"
             aria-label="Globe of flown routes. Drag to rotate, scroll or pinch to zoom, click an airport to lock it. The airport list locks them too."
           />
-          <div className="zoom" role="group" aria-label="Zoom">
+          <div className="switch" role="group" aria-label="Zoom">
             <button type="button" aria-pressed={!close} onClick={() => zoomTo(false)}>Full</button>
             <button type="button" aria-pressed={close} onClick={() => zoomTo(true)}>Close-up</button>
           </div>
+          <GlobeStyle />
         </section>
         <section className="stage terrain" aria-label="Flights per month">
           <canvas ref={terrainCanvas} role="img" aria-label="Terrain of flights per month. Each peak is one month, as tall as the flights in it." />
