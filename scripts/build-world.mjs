@@ -28,7 +28,8 @@ const COUNTRY_CHAR_BASE = 0x100;
 /** Frames for countries whose far-flung parts would shrink the rest to a smudge: [west, south, east, north]. */
 const FRAMES = {
   us: [-125, 24.5, -66.5, 49.6],
-  ca: [-141, 41.7, -52.6, 72]
+  ca: [-141, 41.7, -52.6, 72],
+  fr: [-5.2, 41.3, 9.6, 51.2]
 };
 
 const { airports, flights } = read('flights.json');
