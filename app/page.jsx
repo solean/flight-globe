@@ -1,5 +1,5 @@
-import FlightsGlobe from './components/FlightsGlobe';
+import GlobeView from './components/GlobeView';
 
 export default function HomePage() {
-  return <FlightsGlobe />;
+  return <GlobeView />;
 }

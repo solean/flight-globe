@@ -3,6 +3,7 @@ node_modules/
 
 # Generated from data/flights.csv + data/airports.json at predev/prebuild.
 data/flights.json
+data/world.json
 
 .vercel
 .env*
