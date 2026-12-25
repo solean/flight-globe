@@ -1,7 +1,9 @@
 # Flights Globe (Next.js)
 
-Web app that plots my flight history on an interactive globe, with a
-Flighty-style passport derived from the same log.
+Web app that plots my flight history on a globe, stippled or in satellite
+imagery, with trips, country stamps and a logbook derived from the same log.
+Everything is drawn on 2D canvases, bar the satellite Earth, which is one WebGL
+shader. Nothing is fetched from a CDN.
 
 ## Data
 
@@ -19,14 +21,47 @@ parsed from its flight number. `lib/flight-data.js` imports that JSON, so
 there's no database, no native module, and no filesystem access at request
 time.
 
-## Passport
+`scripts/build-world.mjs` runs next and samples `data/world.geo.json` (Natural
+Earth 110m outlines, public domain) into `data/world.json`, also gitignored: the
+dots of the globe's land, tagged by country, and a silhouette per country in the
+log. A flight to a new country gets its stamp on the next build. Countries whose
+far-flung parts would shrink the rest have a hand-set frame in `FRAMES`.
 
-`lib/passport.js` turns the log into the passport shown over the globe: country
-stamps with first/last visit, continent coverage, trips, carrier shares, a month
-heatmap, per-year rollups, records (longest/shortest flight, longest gap,
-busiest month/route/airport) and the extreme points reached. `lib/geo.js` holds
-the great-circle math and the block-time estimate (`km / 830 km/h + 0.5 h`).
-Everything respects the HUD's year filter.
+## Views
+
+The year window, the locked airport and the globe's settings live in
+`app/components/FlightLog.jsx`, in the root layout, so they carry across views.
+
+- **Globe** (`/`) — drag to rotate, scroll or pinch to zoom, click an airport to
+  lock the reticle on it. **Close-up** flies down to a horizon view of the
+  locked airport, and the month terrain below flattens into one ridge line.
+  Layers: visited countries, airport spikes (height tracks visits), day / night
+  and moving paths. **Isolate** keeps one airline or arrival continent.
+  **Dots / Earth** swaps the stipple for a realistic Earth, here and in Trips;
+  with day / night on, its dark side shows city lights.
+- **Trips** (`/trips`) — one trip at a time, with its legs drawn to scale.
+- **Stamps** (`/stamps`) — a silhouette per country with its airports marked.
+- **Logbook** (`/logbook`) — records, airports, carriers and years.
+
+Airports in the last three link back to the globe.
+
+`lib/draw/earth.js` paints that Earth from two NASA images in `public/`, loaded
+the first time it is shown: Blue Marble Next Generation (July 2004, with
+topography and bathymetry) and Black Marble 2016. Without WebGL 2 the globe
+stays stippled.
+
+`lib/draw/` holds the canvas renderers, which know nothing of React;
+`app/components/useDrawing.js` binds one to a component. In the terrain every
+summit is a calendar month, as tall as the flights in it. `lib/solar.js`
+computes the subsolar point from NOAA's low-precision solar model (worst
+declination error 0.04° over 2026).
+
+## Derived numbers
+
+`lib/passport.js` turns the log into every figure shown: stamps with first/last
+visit, continent coverage, trips, carrier shares, months, per-year rollups and
+records. `lib/geo.js` holds the great-circle math and the block-time estimate
+(`km / 830 km/h + 0.5 h`).
 
 Trips are segmented by walking the legs in order and closing a trip when it
 lands at a home base (or back where it started) and a real break follows, or
@@ -35,21 +70,6 @@ holding at least 10% of all *dwell days* — days between arriving somewhere and
 departing it again — which is what separates BUF/PHX from a two-week holiday
 airport. A filtered year reuses the home bases derived from the whole log, so a
 single year cannot promote a holiday airport into a base.
-
-## Globe layers
-
-- **Visited countries** — shades the visited countries with Natural Earth
-  outlines, matched by `ISO_A2`; the home country is gold.
-- **Airport spikes** — each airport becomes a spike whose height and colour
-  track how often it has been used.
-- **Day / night** — `lib/solar.js` computes the subsolar point from NOAA's
-  low-precision solar model (worst declination error 0.04° over 2026), and the
-  globe gets a hemisphere cap centred on the antisolar point plus the terminator
-  drawn as a great circle. No shader: the cap *is* the night side.
-- **Colour by** — arcs coloured by year, airline (hues sampled around the wheel,
-  since 15 carriers exhaust a categorical scheme) or arrival continent.
-- **Fly on globe** — the passport's trips page isolates one trip's legs and
-  frames them on their spherical centroid.
 
 ## Getting started
 
@@ -86,7 +106,7 @@ the data is baked into the build and a log change ships on the next deploy.
 
 ## Scripts
 
-- `npm run dev` / `npm run build` – `predev`/`prebuild` regenerate `data/flights.json` first.
-- `npm run data:build` – validate the log and regenerate `data/flights.json`.
+- `npm run dev` / `npm run build` – `predev`/`prebuild` regenerate `data/flights.json` and `data/world.json` first.
+- `npm run data:build` – validate the log and regenerate both.
 - `npm run data:fmt` – canonicalize `flights.csv` and the reference tables in place.
 - `npm run lint` – Next.js lint.

@@ -1,4 +1,18 @@
 {
+  "ams": {
+    "city": "Amsterdam",
+    "country": "nl",
+    "lat": 52.3105,
+    "lng": 4.7683,
+    "name": "Amsterdam Schiphol (AMS)"
+  },
+  "arn": {
+    "city": "Stockholm",
+    "country": "se",
+    "lat": 59.6519,
+    "lng": 17.9186,
+    "name": "Stockholm Arlanda (ARN)"
+  },
   "atl": {
     "city": "Atlanta",
     "country": "us",
@@ -19,6 +33,20 @@
     "lat": 42.9405,
     "lng": -78.7322,
     "name": "Buffalo Niagara (BUF)"
+  },
+  "bwi": {
+    "city": "Baltimore",
+    "country": "us",
+    "lat": 39.1754,
+    "lng": -76.6683,
+    "name": "Baltimore/Washington (BWI)"
+  },
+  "cdg": {
+    "city": "Paris",
+    "country": "fr",
+    "lat": 49.0097,
+    "lng": 2.5479,
+    "name": "Paris Charles de Gaulle (CDG)"
   },
   "cju": {
     "city": "Jeju City",
@@ -111,6 +139,13 @@
     "lng": -157.9251,
     "name": "Honolulu (HNL)"
   },
+  "iad": {
+    "city": "Washington",
+    "country": "us",
+    "lat": 38.9531,
+    "lng": -77.4565,
+    "name": "Washington Dulles (IAD)"
+  },
   "icn": {
     "city": "Seoul",
     "country": "kr",
@@ -160,6 +195,13 @@
     "lng": -0.4543,
     "name": "London Heathrow (LHR)"
   },
+  "nrt": {
+    "city": "Tokyo",
+    "country": "jp",
+    "lat": 35.772,
+    "lng": 140.3929,
+    "name": "Tokyo Narita (NRT)"
+  },
   "ogg": {
     "city": "Kahului",
     "country": "us",
@@ -194,6 +236,13 @@
     "lat": 33.4343,
     "lng": -112.0116,
     "name": "Phoenix Sky Harbor (PHX)"
+  },
+  "sju": {
+    "city": "San Juan",
+    "country": "us",
+    "lat": 18.4394,
+    "lng": -66.0018,
+    "name": "San Juan Luis Muñoz Marín (SJU)"
   },
   "slc": {
     "city": "Salt Lake City",

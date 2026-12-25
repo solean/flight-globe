@@ -1,29 +1,29 @@
-import { Orbitron, Rajdhani } from 'next/font/google';
+import { JetBrains_Mono } from 'next/font/google';
+import FlightLog from './components/FlightLog';
+import Shell from './components/Shell';
 import './globals.css';
 
-const orbitron = Orbitron({
-  weight: ['400', '700'],
+const mono = JetBrains_Mono({
+  weight: ['500', '700'],
   subsets: ['latin'],
-  variable: '--font-orbitron',
-  display: 'swap',
-});
-
-const rajdhani = Rajdhani({
-  weight: ['400', '500', '600'],
-  subsets: ['latin'],
-  variable: '--font-rajdhani',
-  display: 'swap',
+  display: 'swap'
 });
 
 export const metadata = {
-  title: 'Flights Globe',
-  description: 'Interactive globe of flights rendered with Globe.gl and D3'
+  title: { default: 'Flight globe', template: '%s · Flight globe' },
+  description: 'Every flight in the log, on a globe'
 };
+
+export const viewport = { themeColor: '#000000', colorScheme: 'dark' };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${orbitron.variable} ${rajdhani.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={mono.className}>
+      <body>
+        <FlightLog>
+          <Shell>{children}</Shell>
+        </FlightLog>
+      </body>
     </html>
   );
 }

@@ -11,6 +11,10 @@
     "continent": "eu",
     "name": "Denmark"
   },
+  "fr": {
+    "continent": "eu",
+    "name": "France"
+  },
   "gb": {
     "continent": "eu",
     "name": "United Kingdom"
@@ -27,9 +31,17 @@
     "continent": "as",
     "name": "South Korea"
   },
+  "nl": {
+    "continent": "eu",
+    "name": "Netherlands"
+  },
   "qa": {
     "continent": "as",
     "name": "Qatar"
+  },
+  "se": {
+    "continent": "eu",
+    "name": "Sweden"
   },
   "th": {
     "continent": "as",

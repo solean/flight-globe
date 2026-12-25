@@ -11,6 +11,10 @@
     "country": "ca",
     "name": "Air Canada"
   },
+  "af": {
+    "country": "fr",
+    "name": "Air France"
+  },
   "b6": {
     "country": "us",
     "name": "JetBlue"
@@ -46,6 +50,10 @@
   "qa": {
     "country": "qa",
     "name": "Qatar Airways"
+  },
+  "sk": {
+    "country": "se",
+    "name": "Scandinavian Airlines"
   },
   "tk": {
     "country": "tr",

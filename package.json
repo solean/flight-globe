@@ -3,24 +3,22 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/build-data.mjs",
+    "predev": "node scripts/build-data.mjs && node scripts/build-world.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/build-data.mjs",
+    "prebuild": "node scripts/build-data.mjs && node scripts/build-world.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "data:build": "node scripts/build-data.mjs",
+    "data:build": "node scripts/build-data.mjs && node scripts/build-world.mjs",
     "data:fmt": "node scripts/build-data.mjs --fmt"
   },
   "dependencies": {
-    "d3": "^7.8.5",
-    "globe.gl": "^2.44.0",
     "next": "^14.2.5",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "three": "^0.165.0"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "d3-geo": "^3.1.2",
     "eslint": "^8.57.0",
     "eslint-config-next": "^14.2.5"
   }
